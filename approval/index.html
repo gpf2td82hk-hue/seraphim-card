@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#080a10" />
+<title>SERAPHIM Guardian Approval (iPhone)</title>
+<style>
+:root{--bg:#080a10;--panel:#10141f;--alt:#151b2a;--border:#232c42;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--text:#eef1f7;--muted:#93a0b8;--ok:#34d399;--ok-bg:rgba(52,211,153,.14);--danger:#f87171;--danger-bg:rgba(248,113,113,.15);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--blue:#60a5fa;--blue-bg:rgba(96,165,250,.14);--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:15px;line-height:1.45}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.hidden{display:none!important}
+code,pre{font-family:var(--mono)}
+header{padding:14px 14px 10px;background:#0c101a;border-bottom:1px solid var(--border)}
+.brand{display:flex;gap:10px;align-items:center}
+.sigil{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.45);color:var(--gold);font-size:19px;background:var(--gold-soft)}
+h1{margin:0;font-size:17px;letter-spacing:.07em}
+.caption{font-size:12px;color:var(--muted)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
+.pill-ok{background:var(--ok-bg);color:var(--ok);border-color:rgba(52,211,153,.35)}
+.pill-warn{background:var(--warn-bg);color:var(--warn);border-color:rgba(251,191,36,.35)}
+.pill-danger{background:var(--danger-bg);color:var(--danger);border-color:rgba(248,113,113,.45)}
+.notice{padding:9px 14px;background:rgba(251,191,36,.08);border-bottom:1px solid rgba(251,191,36,.22);font-size:12.5px;color:#e5d8b2}
+.env-warn{padding:10px 14px;background:var(--danger-bg);border-bottom:1px solid var(--danger);color:#fee2e2;font-size:13px}
+.tamper{padding:12px 14px;background:rgba(248,113,113,.2);border-bottom:2px solid var(--danger);color:#fee2e2;font-size:13px;display:flex;flex-direction:column;gap:8px}
+main{padding:12px;display:flex;flex-direction:column;gap:12px}
+section.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:16px}
+.sub{margin:0;font-size:12.5px;color:var(--muted)}
+button,.open-link{font:inherit}
+.btn{min-height:48px;border:1px solid var(--border);background:var(--alt);color:var(--text);border-radius:11px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:disabled{opacity:.45}
+.btn-sm{min-height:44px;font-size:14px;padding:8px 10px}
+.btn-gold{background:linear-gradient(180deg,#e2be4a,#b89223);color:#090b10;border-color:#e2be4a}
+.btn-ok{background:var(--ok-bg);color:var(--ok);border-color:rgba(52,211,153,.4)}
+.btn-danger{background:var(--danger);color:#190707;border-color:var(--danger)}
+.btn-danger-outline{background:transparent;color:var(--danger);border-color:rgba(248,113,113,.45)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-block{width:100%}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.step{justify-content:flex-start;text-align:left;font-size:13.5px;padding:8px 10px}
+.step.done{border-color:rgba(52,211,153,.45);color:var(--ok)}
+.num{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:rgba(255,255,255,.08);font-size:12px;flex:none}
+input[type=search],input[type=password],textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0a0d16;color:var(--text);font-size:16px}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:14px;font-weight:600}
+.tab.active{background:var(--gold-soft);color:var(--gold);border-color:rgba(212,175,55,.45)}
+.note{font-size:12px;color:var(--muted);padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--alt);border:1px solid var(--border);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.item.highlight{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.35)}
+.item-name{font-weight:600;word-break:break-word}
+.meta{font-size:12px;color:var(--muted);word-break:break-all}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.actions .btn,.actions .open-link{min-height:44px;font-size:13px;padding:6px 4px}
+.open-link{color:var(--gold);text-decoration:none;font-weight:600;border-radius:11px;border:1px solid rgba(212,175,55,.35);background:var(--gold-soft);display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.badge{display:inline-block;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.badge-sim{background:var(--warn-bg);color:var(--warn)}
+.badge-neutral{background:rgba(255,255,255,.07);color:var(--muted)}
+.badge-action,.badge-intent{background:var(--blue-bg);color:var(--blue)}
+.badge-risk-med,.badge-unverifiable{background:var(--warn-bg);color:var(--warn)}
+.badge-risk-high{background:var(--danger-bg);color:var(--danger)}
+.badge-approved{background:var(--ok-bg);color:var(--ok)}
+.badge-denied{background:var(--danger-bg);color:var(--danger)}
+.badge-enrolled{background:var(--gold-soft);color:var(--gold)}
+.empty{text-align:center;padding:20px 10px;border:1px dashed var(--border);border-radius:12px}
+.card{background:var(--alt);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pipe{font-size:11.5px;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:1fr;gap:3px;font-size:13px}
+dt{color:var(--muted);font-weight:600;margin-top:4px}
+dd{margin:0;word-break:break-word}
+.hash{font-size:11.5px;color:var(--gold);word-break:break-all}
+pre{margin:0;padding:10px;background:#090c14;border:1px solid var(--border);border-radius:9px;font-size:12px;white-space:pre-wrap;word-break:break-word;color:#dbeafe}
+.bio-note{font-size:12.5px;padding:8px 10px;border-radius:9px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.28);color:#f3e5b5}
+.feedback{padding:10px 11px;border-radius:9px;font-size:13.5px;font-weight:600}
+.feedback.ok{background:var(--ok-bg);color:var(--ok)}
+.feedback.err{background:var(--danger-bg);color:var(--danger)}
+.feedback.warn{background:var(--warn-bg);color:var(--warn)}
+.stack{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sb{background:#0c1019;border:1px solid rgba(52,211,153,.28);border-radius:9px;padding:9px;font-size:12.5px}
+.entry{background:var(--alt);border:1px solid var(--border);border-radius:9px;padding:9px;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.entry.tampered{border-color:var(--danger);background:rgba(248,113,113,.08)}
+.entry-top{display:flex;justify-content:space-between;gap:6px}
+.kv{color:var(--muted);word-break:break-all}
+.kv code{color:var(--text)}
+.verify.ok{background:var(--ok-bg);color:var(--ok);padding:9px;border-radius:9px;font-size:13px}
+.verify.err{background:var(--danger-bg);color:var(--danger);padding:9px;border-radius:9px;font-size:13px;word-break:break-word}
+.limits{font-size:13px;color:#d7dcea}
+.limits li{margin-bottom:6px}
+details summary{min-height:40px;cursor:pointer;font-weight:600}
+footer{padding:14px;font-size:11.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="sigil" aria-hidden="true">✦</div><div>
+    <h1>SERAPHIM <span style="color:var(--gold);font-size:12px">GUARDIAN · AEGIS · ENOCH</span></h1>
+    <div class="caption">iPhone Safari approval prototype · Sole owner: George Michael Adames ("Geo")</div>
+  </div></div>
+  <div class="pills">
+    <div id="pill-owner" class="pill pill-warn">Owner: Not Enrolled</div>
+    <div id="pill-ledger" class="pill pill-ok">ENOCH: Verified</div>
+  </div>
+  <button id="btn-enroll-top" class="btn btn-gold btn-block" style="margin-top:10px">Enroll Face ID</button>
+  <div id="reenroll-box" class="stack hidden" style="margin-top:8px">
+    <div class="note" id="reenroll-text">Existing owner Face ID approved. Tap below to register the new passkey.</div>
+    <button id="btn-reenroll-new" class="btn btn-gold btn-block">Register New Face ID Passkey</button>
+    <button id="btn-reenroll-cancel" class="btn btn-ghost btn-block btn-sm">Cancel re-enrollment</button>
+  </div>
+</header>
+
+<div class="notice"><span class="badge badge-sim">SIMULATED DRY-RUN</span> Edit, Delete and Send only write to the sandbox on this page and never change real GitHub or Notion. <strong>Open ↗</strong> links go to real URLs. Built from the Notion specs.</div>
+<div id="env-warn" class="env-warn hidden"></div>
+<div id="tamper-lock-banner" class="tamper hidden" role="alert">
+  <div><strong>FAIL-CLOSED LOCK: ENOCH LEDGER INTEGRITY FAILED.</strong> <span id="tamper-lock-detail"></span></div>
+  <button id="btn-restore-banner" class="btn btn-danger btn-block">Restore Clean Ledger</button>
+</div>
+
+<main>
+  <section class="panel" aria-label="Guided flow">
+    <h2>Guided "Try It" Flow</h2>
+    <p class="sub">"Seek wisdom before power, evidence before judgment, and authorization before action." (Unified Council spec)</p>
+    <div class="steps">
+      <button class="btn step" id="step-1"><span class="num">1</span>Enroll Face ID</button>
+      <button class="btn step" id="step-2"><span class="num">2</span>Locate seraphim-card</button>
+      <button class="btn step" id="step-3"><span class="num">3</span>Request Edit README</button>
+      <button class="btn step" id="step-4"><span class="num">4</span>Approve w/ Face ID</button>
+      <button class="btn step" id="step-5"><span class="num">5</span>Test Denial</button>
+      <button class="btn step" id="step-6"><span class="num">6</span>Verify ENOCH</button>
+      <button class="btn step" id="step-7"><span class="num">7</span>Tamper Demo</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Guardian Approval Gate" id="guardian-section">
+    <h2>Guardian Approval Gate <span class="badge badge-enrolled">FAIL-CLOSED</span></h2>
+    <p class="sub">Council → AEGIS Risk Review → Guardian → Owner Face ID → ENOCH</p>
+    <div id="guardian-empty" class="empty">
+      <strong>No action waiting for approval</strong>
+      <p class="sub">Pick an item in the Pointer list and tap Edit, Delete or Send (Sim), or tap Step 3 above.</p>
+    </div>
+    <div id="guardian-card" class="card hidden">
+      <div class="pipe">Council ✓ → AEGIS Review ✓ → <strong style="color:var(--gold)">Guardian Gate</strong> → Owner Face ID → ENOCH</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span id="card-action-type" class="badge badge-action">EDIT</span>
+        <span id="card-risk" class="badge badge-risk-med">RISK: MEDIUM</span>
+        <span class="badge badge-sim">SIMULATED DRY-RUN</span>
+      </div>
+      <strong id="card-title" style="font-size:16px"></strong>
+      <dl>
+        <dt>Target</dt><dd id="card-target"></dd>
+        <dt>Reversibility</dt><dd id="card-reversibility"></dd>
+        <dt>Summary SHA-256 (bound into the Face ID challenge)</dt><dd><code id="card-summary-hash" class="hash"></code></dd>
+      </dl>
+      <div class="sub">Exact change preview</div>
+      <pre id="card-diff"></pre>
+      <div class="bio-note"><strong>Face ID required.</strong> A typed "yes" is never accepted. Approval needs your passkey with user verification (Face ID). Each challenge is single-use and bound to this summary hash.</div>
+      <div class="stack">
+        <button id="btn-approve-bio" class="btn btn-gold btn-block">🔐 Approve with Face ID</button>
+        <button id="btn-deny-action" class="btn btn-danger-outline btn-block">✕ Deny Action</button>
+        <button id="btn-timeout-test" class="btn btn-ghost btn-block btn-sm">⏱ Test Timeout (3s)</button>
+      </div>
+    </div>
+    <div id="auth-feedback" class="feedback hidden" role="status"></div>
+    <div class="section-row" style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+      <strong>Simulated Sandbox <span class="badge badge-sim">DRY-RUN</span></strong>
+      <span id="sandbox-count" class="sub">0 simulated operation(s)</span>
+    </div>
+    <div id="sandbox-list" class="list"><div class="sub">No simulated actions executed yet.</div></div>
+  </section>
+
+  <section class="panel" aria-label="Pointer Panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2>Pointer Panel</h2>
+      <button id="btn-refresh-github" class="btn btn-ghost btn-sm">↻ GitHub</button>
+    </div>
+    <p class="sub">Find files and pages across GitHub, Notion and Workspace</p>
+    <input id="locator-search" type="search" placeholder="Search repos, files, Notion specs…" aria-label="Search" />
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-source="all">All</button>
+      <button class="tab" data-source="github">GitHub</button>
+      <button class="tab" data-source="notion">Notion</button>
+      <button class="tab" data-source="workspace">Workspace</button>
+    </div>
+    <div id="github-status-note" class="note">Loading GitHub public repos…</div>
+    <div id="locator-list" class="list"></div>
+  </section>
+
+  <section class="panel" aria-label="ENOCH Ledger">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>ENOCH Ledger</h2>
+      <span id="ledger-count-badge" class="badge badge-neutral">0 entries</span>
+    </div>
+    <p class="sub">Append-only SHA-256 hash chain · UUIDv7 IDs · stored on this phone</p>
+    <div class="row">
+      <button id="btn-verify-ledger" class="btn btn-ok btn-sm">✓ Verify Ledger</button>
+      <button id="btn-tamper-demo" class="btn btn-danger-outline btn-sm">⚠ Tamper Demo</button>
+      <button id="btn-restore-ledger" class="btn btn-gold btn-sm hidden">↺ Restore Clean</button>
+      <button id="btn-export-ledger" class="btn btn-ghost btn-sm">↓ Export JSON</button>
+    </div>
+    <div id="ledger-verify-box" class="verify hidden"></div>
+    <div id="export-box" class="stack hidden">
+      <p class="sub">On iPhone, tap Share/Save if the download doesn't start, or copy the text below into Notes or Files.</p>
+      <a id="export-link" class="open-link" download="enoch-ledger.json">Save enoch-ledger.json</a>
+      <textarea id="export-text" rows="6" readonly aria-label="Ledger JSON"></textarea>
+    </div>
+    <div id="ledger-list" class="list"><div class="sub">Ledger is empty. Enroll Face ID to record the first entry.</div></div>
+  </section>
+
+  <section class="panel limits" aria-label="Limits">
+    <h2>Limits (please read)</h2>
+    <ul>
+      <li><strong>Storage is on this phone only.</strong> The ENOCH ledger, your enrolled passkey record and the sandbox live in this browser's localStorage. Clearing Safari website data erases them. Use <strong>Export JSON</strong> to keep a copy.</li>
+      <li><strong>Browser-side checks.</strong> Signature and hash checks run in this page's JavaScript. This is a prototype, not a hardened server-verified gate: someone who fully controls this browser could alter the page code itself.</li>
+      <li><strong>HTTPS required.</strong> Face ID in Safari only works on an HTTPS page (or localhost). It will not work from the Files app or a <code>file://</code> link.</li>
+      <li><strong>iCloud Keychain.</strong> Safari uses platform passkeys, which may sync through iCloud Keychain to your other Apple devices signed in to the same Apple Account.</li>
+      <li><strong>Sign counter.</strong> Apple passkeys always report a signature counter of 0, so replay protection relies on single-use challenges.</li>
+      <li>All consequential actions are simulated. Nothing here changes GitHub or Notion.</li>
+    </ul>
+  </section>
+</main>
+<footer>SERAPHIM iPhone approval prototype · Pure client-side · $0 · No server</footer>
+<script>
+"use strict";
+// ===== SERAPHIM iPhone approval prototype — all logic inline, pure client-side =====
+
+// ---------- Crypto utils ----------
+function canonicalJson(value) {
+  if (value === null || typeof value === "boolean" || typeof value === "number" || typeof value === "string") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map((i) => canonicalJson(i === undefined ? null : i)).join(",") + "]";
+  if (typeof value === "object") {
+    const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort();
+    return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalJson(value[k])).join(",") + "}";
+  }
+  throw new TypeError("Unsupported value");
+}
+async function sha256Bytes(input) {
+  const bytes = typeof input === "string" ? new TextEncoder().encode(input) : new Uint8Array(input);
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+}
+async function sha256Hex(input) {
+  return Array.from(await sha256Bytes(input), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+function b64uEncode(input) {
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function b64uDecode(str) {
+  const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+  const bin = atob(padded);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function concatBytes(...arrays) {
+  const out = new Uint8Array(arrays.reduce((a, x) => a + x.length, 0));
+  let o = 0;
+  for (const a of arrays) { out.set(a, o); o += a.length; }
+  return out;
+}
+function ctEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
+  return d === 0;
+}
+function randomBytes(n) { const b = new Uint8Array(n); crypto.getRandomValues(b); return b; }
+let _lastMs = 0, _seq = 0;
+function uuidv7() {
+  let ms = Date.now();
+  if (ms === _lastMs) { _seq = (_seq + 1) & 0x0fff; if (_seq === 0) ms += 1; }
+  else { _lastMs = ms; const r = randomBytes(2); _seq = ((r[0] << 8) | r[1]) & 0x0fff; }
+  const b = randomBytes(16);
+  b[0] = Math.floor(ms / 0x10000000000) & 0xff; b[1] = Math.floor(ms / 0x100000000) & 0xff;
+  b[2] = (ms >>> 24) & 0xff; b[3] = (ms >>> 16) & 0xff; b[4] = (ms >>> 8) & 0xff; b[5] = ms & 0xff;
+  b[6] = 0x70 | ((_seq >>> 8) & 0x0f); b[7] = _seq & 0xff;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+}
+function derToP1363(der, len = 32) {
+  const buf = new Uint8Array(der);
+  let o = 0;
+  if (buf[o++] !== 0x30) throw new Error("Invalid DER: no SEQUENCE");
+  let seqLen = buf[o++];
+  if (seqLen & 0x80) { const n = seqLen & 0x7f; seqLen = 0; for (let i = 0; i < n; i++) seqLen = (seqLen << 8) | buf[o++]; }
+  function readInt() {
+    if (buf[o++] !== 0x02) throw new Error("Invalid DER: no INTEGER");
+    let l = buf[o++];
+    if (l & 0x80) { const n = l & 0x7f; l = 0; for (let i = 0; i < n; i++) l = (l << 8) | buf[o++]; }
+    let s = buf.slice(o, o + l); o += l;
+    while (s.length > len && s[0] === 0x00) s = s.slice(1);
+    if (s.length > len) throw new Error("DER integer too long");
+    const p = new Uint8Array(len); p.set(s, len - s.length); return p;
+  }
+  return concatBytes(readInt(), readInt());
+}
+function formatET(iso) {
+  try {
+    return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date(iso)) + " ET";
+  } catch { return iso; }
+}
+function escapeHtml(s) {
+  return String(s ?? "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """).replace(/'/g, "&#39;");
+}
+function safeHttpUrl(raw) {
+  if (!raw || typeof raw !== "string") return null;
+  try { const u = new URL(raw); return (u.protocol === "https:" || u.protocol === "http:") ? u.href : null; } catch { return null; }
+}
+
+// ---------- Inline seed data ----------
+const GITHUB_SEED = {"account":"gpf2td82hk-hue","repos":[
+ {"name":"seraphim-card","fullName":"gpf2td82hk-hue/seraphim-card","url":"https://github.com/gpf2td82hk-hue/seraphim-card","description":"Digital business card for George Michael Adames — Founder & Architect, SERAPHIM","files":[
+  {"path":".github","type":"dir"},{"path":"README.md","type":"file"},{"path":"contact.vcf","type":"file"},{"path":"index.html","type":"file"}]},
+ {"name":"Seraphim-s-repository-1-","fullName":"gpf2td82hk-hue/Seraphim-s-repository-1-","url":"https://github.com/gpf2td82hk-hue/Seraphim-s-repository-1-","description":"SERAPHIM placeholder repository (README only)","files":[{"path":"README.md","type":"file"}]}]};
+const NOTION_SEED = [
+ {"id":"433ac2b8d826813db5f9fcf722e32cf2","title":"SERAPHIM — Master Recovery & Continuity Directive (preserved)","url":"https://app.notion.com/p/433ac2b8d826813db5f9fcf722e32cf2","lastEdited":"2026-12-16T13:48:15Z","classification":"Record","summary":"Core components (Guardian, ENOCH, AEGIS, Council) and non-negotiable rules"},
+ {"id":"423ac2b8d82681f3877ee4e268043c19","title":"Seraphim — Unified Celestial & Abyssal Council, Redemption and Governance","url":"https://app.notion.com/p/423ac2b8d82681f3877ee4e268043c19","lastEdited":"2026-12-23T05:44:32Z","classification":"Design spec","summary":"Governance pipeline, Guardian review, explicit owner authorization"},
+ {"id":"438ac2b8d8268192b574eba6af16c15e","title":"SERAPHIM — Incorporated Record (16 Dec 2026)","url":"https://app.notion.com/p/438ac2b8d8268192b574eba6af16c15e","lastEdited":"2026-12-16T14:08:02Z","classification":"Record","summary":"Intake record of what was found and what was missing"}];
+const WORKSPACE_SEED = [
+ {"name":"Seraphim_Case_File_Attorney_Package.pdf","path":"/workspace/seraphim-case-file/Seraphim_Case_File_Attorney_Package.pdf","category":"Case File"},
+ {"name":"Master_Chronology_and_Evidence_Index.xlsx","path":"/workspace/seraphim-case-file/Master_Chronology_and_Evidence_Index.xlsx","category":"Case File"},
+ {"name":"Seraphim_Legal_Reference_and_Days_1-30_Plan.docx","path":"/workspace/seraphim-legal/Seraphim_Legal_Reference_and_Days_1-30_Plan.docx","category":"Legal KB"},
+ {"name":"Seraphim_Phone_Integrity_Module_Plan.docx","path":"/workspace/seraphim-phone-integrity/Seraphim_Phone_Integrity_Module_Plan.docx","category":"Forensics Design"},
+ {"name":"Seraphim_iPhone_Assistant_Module_Design.pdf","path":"/workspace/seraphim-iphone-assistant/Seraphim_iPhone_Assistant_Module_Design.pdf","category":"iPhone Module"},
+ {"name":"Seraphim_Sweep_Report.md","path":"/workspace/seraphim-sweep/Seraphim_Sweep_Report.md","category":"System Audit"},
+ {"name":"index.html (Seraphim Business Card)","path":"/workspace/seraphim-card-site/index.html","category":"Business Card"}];
+
+// ---------- Storage (localStorage, fail-closed on write errors) ----------
+const K_OWNER = "seraphim_ios_owner_v1";
+const K_LEDGER = "seraphim_ios_enoch_ledger_v1";
+const K_CHALLENGES = "seraphim_ios_used_challenges_v1";
+const K_BACKUP = "seraphim_ios_enoch_clean_backup_v1";
+const K_GH = "seraphim_ios_github_cache_v1";
+const GENESIS = "0".repeat(64);
+const UUIDV7_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+function lsGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
+// Throws if the write fails OR cannot be read back identically. Callers must abort on throw.
+function lsSetStrict(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { throw new Error("localStorage write failed: " + (e && e.message ? e.message : e)); }
+  let back;
+  try { back = localStorage.getItem(key); } catch (e) { throw new Error("localStorage read-back failed"); }
+  if (back !== value) throw new Error("localStorage write did not persist");
+}
+function loadJson(key, fallback) { const raw = lsGet(key); if (!raw) return fallback; try { return JSON.parse(raw); } catch { return fallback; } }
+
+function getOwner() { const o = loadJson(K_OWNER, null); return o && o.credentialId && o.publicKeySpki ? o : null; }
+function saveOwnerStrict(o) { lsSetStrict(K_OWNER, JSON.stringify(o)); }
+
+function loadUsedChallenges() { const a = loadJson(K_CHALLENGES, []); return Array.isArray(a) ? a : []; }
+// Persist BEFORE the authenticator is invoked; throws => fail closed.
+function consumeChallengeStrict(ch) {
+  const used = loadUsedChallenges();
+  if (used.includes(ch)) throw new Error("Challenge already used (replay blocked)");
+  used.push(ch);
+  lsSetStrict(K_CHALLENGES, JSON.stringify(used.slice(-1000)));
+}
+
+function loadLedger() { const a = loadJson(K_LEDGER, []); return Array.isArray(a) ? a : []; }
+function persistLedgerStrict(entries) { lsSetStrict(K_LEDGER, JSON.stringify(entries)); }
+async function buildEntry(entries, { action, summaryHash, approvalResult, reason, webauthn = null }) {
+  const body = {
+    id: uuidv7(), timestamp: new Date().toISOString(), action, summary_hash: summaryHash,
+    approval_result: approvalResult, reason, webauthn,
+    prev_hash: entries.length ? entries[entries.length - 1].entry_hash : GENESIS,
+  };
+  return { ...body, entry_hash: await sha256Hex(canonicalJson(body)) };
+}
+async function verifyLedger(entries) {
+  const errors = [];
+  if (!Array.isArray(entries)) return { valid: false, count: 0, errors: ["Ledger is not an array."] };
+  let expectedPrev = GENESIS;
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    if (!e || typeof e !== "object") { errors.push("Entry #" + i + ": malformed."); continue; }
+    if (!UUIDV7_RE.test(e.id || "")) errors.push("Entry #" + i + ": invalid UUIDv7 id.");
+    if (e.prev_hash !== expectedPrev) errors.push("Entry #" + i + " (" + e.id + "): prev_hash chain break.");
+    const { entry_hash: stored, ...body } = e;
+    const recomputed = await sha256Hex(canonicalJson(body));
+    if (stored !== recomputed) errors.push("Entry #" + i + " (" + e.id + "): entry_hash TAMPERED! Stored " + String(stored).slice(0, 12) + "…, recomputed " + recomputed.slice(0, 12) + "…");
+    expectedPrev = stored || "";
+  }
+  return { valid: errors.length === 0, count: entries.length, errors };
+}
+
+// ---------- WebAuthn ----------
+function webauthnAvailable() {
+  return Boolean(window.isSecureContext && typeof window.PublicKeyCredential !== "undefined" && navigator.credentials &&
+    typeof navigator.credentials.create === "function" && typeof navigator.credentials.get === "function");
+}
+const rpId = () => window.location.hostname || "localhost";
+
+// Prepares a fresh single-use challenge bound to actionId + summaryHash (async work done BEFORE the tap).
+async function prepareChallenge(actionId, summaryHash) {
+  const nonce = b64uEncode(randomBytes(16));
+  const bytes = await sha256Bytes("SERAPHIM-GUARDIAN-V1|" + actionId + "|" + summaryHash + "|" + nonce);
+  return { bytes, b64: b64uEncode(bytes), nonce, actionId, summaryHash };
+}
+
+// MUST be called synchronously inside the tap handler (Safari user-gesture requirement).
+// Returns the promise from navigator.credentials.get immediately.
+function startAssertion(enrolled, prepared, timeoutMs) {
+  if (loadUsedChallenges().includes(prepared.b64)) {
+    return { replay: true, promise: Promise.resolve(null) };
+  }
+  consumeChallengeStrict(prepared.b64); // mark used up-front, persists before prompt; throws => caller fails closed
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort("timeout"), timeoutMs);
+  const promise = navigator.credentials.get({
+    signal: ac.signal,
+    publicKey: {
+      challenge: prepared.bytes,
+      rpId: rpId(),
+      allowCredentials: [{ id: b64uDecode(enrolled.credentialId), type: "public-key" }],
+      userVerification: "required",
+      timeout: timeoutMs,
+    },
+  }).finally(() => clearTimeout(timer));
+  return { replay: false, promise, abortedForTimeout: () => ac.signal.aborted, timeoutMs };
+}
+
+// MUST be called synchronously inside the tap handler.
+function startRegistration(ownerName) {
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort("timeout"), 60000);
+  const promise = navigator.credentials.create({
+    signal: ac.signal,
+    publicKey: {
+      challenge: randomBytes(32),
+      rp: { name: "SERAPHIM Guardian Approval Gate", id: rpId() },
+      user: { id: randomBytes(16), name: "geo@seraphim.local", displayName: ownerName },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+      timeout: 60000,
+      attestation: "none",
+    },
+  }).finally(() => clearTimeout(timer));
+  return { promise, abortedForTimeout: () => ac.signal.aborted };
+}
+
+function failFromError(err, timedOut, what) {
+  const name = (err && err.name) || "Error";
+  if (timedOut) return { ok: false, result: "UNVERIFIABLE", reason: what + " timed out (no Face ID confirmation in time). Fail-closed: nothing executed." };
+  if (name === "NotAllowedError" || name === "AbortError") return { ok: false, result: "DENIED", reason: what + " cancelled or not allowed (" + name + "). Fail-closed: nothing executed." };
+  return { ok: false, result: "UNVERIFIABLE", reason: what + " error (" + name + "): " + ((err && err.message) || err) + ". Fail-closed: nothing executed." };
+}
+
+async function finishRegistration(started) {
+  let cred;
+  try { cred = await started.promise; }
+  catch (err) { return failFromError(err, started.abortedForTimeout(), "Face ID enrollment"); }
+  if (!cred || !cred.response) return { ok: false, result: "DENIED", reason: "No credential returned by the authenticator." };
+  const resp = cred.response;
+  try {
+    if (typeof resp.getPublicKeyAlgorithm === "function" && resp.getPublicKeyAlgorithm() !== -7)
+      return { ok: false, result: "UNVERIFIABLE", reason: "Passkey is not ES256 (-7). Fail-closed." };
+    if (typeof resp.getPublicKey !== "function" || !resp.getPublicKey())
+      return { ok: false, result: "UNVERIFIABLE", reason: "Browser did not return the passkey public key. Fail-closed." };
+    const spki = resp.getPublicKey();
+    await crypto.subtle.importKey("spki", spki, { name: "ECDSA", namedCurve: "P-256" }, true, ["verify"]);
+    if (typeof resp.getAuthenticatorData !== "function")
+      return { ok: false, result: "UNVERIFIABLE", reason: "Browser did not expose authenticator data to confirm Face ID (UV). Fail-closed." };
+    const ad = new Uint8Array(resp.getAuthenticatorData());
+    if (ad.length < 37) return { ok: false, result: "UNVERIFIABLE", reason: "Truncated authenticator data. Fail-closed." };
+    const expectedRp = await sha256Bytes(rpId());
+    if (!ctEqual(expectedRp, ad.slice(0, 32))) return { ok: false, result: "DENIED", reason: "RP ID hash mismatch at enrollment. Fail-closed." };
+    const flags = ad[32];
+    const up = Boolean(flags & 0x01), uv = Boolean(flags & 0x04);
+    if (!up || !uv) return { ok: false, result: "DENIED", reason: "Enrollment rejected: Face ID / user verification not confirmed (UP=" + up + ", UV=" + uv + ")." };
+    const signCount = new DataView(ad.buffer, ad.byteOffset, ad.byteLength).getUint32(33, false);
+    const cd = JSON.parse(new TextDecoder().decode(new Uint8Array(resp.clientDataJSON)));
+    if (cd.type !== "webauthn.create") return { ok: false, result: "DENIED", reason: "Unexpected clientData.type at enrollment." };
+    if (cd.origin !== window.location.origin) return { ok: false, result: "DENIED", reason: "Origin mismatch at enrollment." };
+    return { ok: true, record: {
+      ownerName: "George Michael Adames (Geo)", rpId: rpId(),
+      credentialId: b64uEncode(new Uint8Array(cred.rawId)), publicKeySpki: b64uEncode(new Uint8Array(spki)),
+      algorithm: "ES256", signCount, enrolledAt: new Date().toISOString(),
+    } };
+  } catch (err) {
+    return { ok: false, result: "UNVERIFIABLE", reason: "Enrollment verification error: " + ((err && err.message) || err) + ". Fail-closed." };
+  }
+}
+
+async function finishAssertion(enrolled, prepared, started) {
+  if (started.replay) return { ok: false, result: "DENIED", reason: "Challenge replay detected. Fail-closed: nothing executed." };
+  let assertion;
+  try { assertion = await started.promise; }
+  catch (err) { return failFromError(err, started.abortedForTimeout(), "Face ID approval"); }
+  if (!assertion || !assertion.response) return { ok: false, result: "UNVERIFIABLE", reason: "Empty assertion. Fail-closed." };
+  try {
+    if (enrolled.rpId && enrolled.rpId !== rpId())
+      return { ok: false, result: "DENIED", reason: "Passkey is bound to a different site (" + enrolled.rpId + "). Fail-closed." };
+    const credId = b64uEncode(new Uint8Array(assertion.rawId));
+    if (credId !== enrolled.credentialId) return { ok: false, result: "DENIED", reason: "Credential does not match the enrolled owner. Fail-closed." };
+    const cdBytes = new Uint8Array(assertion.response.clientDataJSON);
+    let cd;
+    try { cd = JSON.parse(new TextDecoder().decode(cdBytes)); } catch { return { ok: false, result: "UNVERIFIABLE", reason: "Malformed clientDataJSON. Fail-closed." }; }
+    if (cd.type !== "webauthn.get") return { ok: false, result: "DENIED", reason: "Unexpected clientData.type: " + cd.type + ". Fail-closed." };
+    if (cd.challenge !== prepared.b64) return { ok: false, result: "DENIED", reason: "Challenge mismatch (not bound to this action summary). Fail-closed." };
+    if (cd.origin !== window.location.origin) return { ok: false, result: "DENIED", reason: "Origin mismatch. Fail-closed." };
+    if (cd.crossOrigin === true) return { ok: false, result: "DENIED", reason: "Cross-origin assertion rejected. Fail-closed." };
+
+    const ad = new Uint8Array(assertion.response.authenticatorData);
+    if (ad.length < 37) return { ok: false, result: "UNVERIFIABLE", reason: "Truncated authenticatorData. Fail-closed." };
+    if (!ctEqual(await sha256Bytes(rpId()), ad.slice(0, 32))) return { ok: false, result: "DENIED", reason: "RP ID hash mismatch. Fail-closed." };
+    const flags = ad[32];
+    const up = Boolean(flags & 0x01), uv = Boolean(flags & 0x04);
+    if (!up) return { ok: false, result: "DENIED", reason: "User Presence flag is false. Fail-closed." };
+    if (!uv) return { ok: false, result: "DENIED", reason: "Face ID / user verification (UV) flag is false. Fail-closed." };
+    const signCount = new DataView(ad.buffer, ad.byteOffset, ad.byteLength).getUint32(33, false);
+    const stored = Number(enrolled.signCount) || 0;
+    // Apple passkeys always report 0: 0 -> 0 is allowed only when both are 0; replay protection = single-use challenges.
+    if (!(stored === 0 && signCount === 0) && signCount <= stored)
+      return { ok: false, result: "DENIED", reason: "Signature counter did not advance (" + signCount + " <= " + stored + "). Fail-closed." };
+
+    const key = await crypto.subtle.importKey("spki", b64uDecode(enrolled.publicKeySpki), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    const signed = concatBytes(ad, await sha256Bytes(cdBytes));
+    const valid = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToP1363(assertion.response.signature, 32), signed);
+    if (!valid) return { ok: false, result: "DENIED", reason: "ES256 signature verification failed. Fail-closed." };
+    return { ok: true, result: "APPROVED", signCount, proof: {
+      credentialId: credId, challenge: prepared.b64, nonce: prepared.nonce, rpId: rpId(), up, uv, signCount,
+      signCountPolicy: stored === 0 && signCount === 0 ? "0->0 accepted (Apple passkeys report 0); single-use challenge" : "counter advanced",
+      signatureVerified: true, algorithm: "ES256 (WebCrypto P-256)",
+    } };
+  } catch (err) {
+    return { ok: false, result: "UNVERIFIABLE", reason: "Verification error: " + ((err && err.message) || err) + ". Fail-closed." };
+  }
+}
+
+// ---------- App state ----------
+const $ = (id) => document.getElementById(id);
+const state = {
+  items: [], filter: "all", search: "",
+  owner: getOwner(),
+  ledger: loadLedger(),
+  ledgerValid: false, ledgerErrors: [],
+  pending: null,            // {..., summaryHash, consumed, prepared}
+  reenroll: null,           // {actionId, summaryHash, prepared, approved:false}
+  sandbox: [],
+  authInFlight: false,
+  lastGhRefresh: 0,
+};
+function markStep(n) { const el = $("step-" + n); if (el) el.classList.add("done"); }
+function showFeedback(kind, msg) { const b = $("auth-feedback"); b.className = "feedback " + kind; b.textContent = msg; }
+function clearFeedback() { $("auth-feedback").className = "feedback hidden"; }
+
+// Ledger append: compute async, then commit synchronously & strictly. Throws => caller aborts.
+async function appendStrict(payload) {
+  const entry = await buildEntry(state.ledger, payload);
+  const next = [...state.ledger, entry];
+  persistLedgerStrict(next);
+  state.ledger = next;
+  renderLedger();
+  return entry;
+}
+
+async function refreshLedgerValidity(showBox = false) {
+  const res = await verifyLedger(state.ledger);
+  state.ledgerValid = res.valid;
+  state.ledgerErrors = res.errors;
+  renderHeader();
+  renderCard();
+  if (showBox) {
+    const box = $("ledger-verify-box");
+    box.classList.remove("hidden");
+    if (res.valid) { box.className = "verify ok"; box.textContent = "✓ ENOCH VERIFIED: all " + res.count + " entries have valid UUIDv7 IDs and an unbroken SHA-256 chain."; markStep(6); }
+    else { box.className = "verify err"; box.innerHTML = "<strong>✕ ENOCH INTEGRITY FAILURE (" + res.errors.length + ") — FAIL-CLOSED LOCK ACTIVE</strong><br>" + res.errors.map(escapeHtml).join("<br>"); }
+  }
+  return res;
+}
+
+// ---------- Rendering ----------
+function renderHeader() {
+  const p = $("pill-owner"), b = $("btn-enroll-top");
+  if (state.owner) { p.className = "pill pill-ok"; p.textContent = "Owner: " + state.owner.ownerName + " (passkey)"; b.textContent = "Re-Enroll Face ID (needs current Face ID)"; markStep(1); }
+  else { p.className = "pill pill-warn"; p.textContent = "Owner: Not Enrolled"; b.textContent = "Enroll Face ID"; }
+  const lp = $("pill-ledger");
+  if (state.ledgerValid) { lp.className = "pill pill-ok"; lp.textContent = "ENOCH: Verified (" + state.ledger.length + ")"; $("tamper-lock-banner").classList.add("hidden"); }
+  else { lp.className = "pill pill-danger"; lp.textContent = "ENOCH: TAMPERED (LOCKED)"; $("tamper-lock-banner").classList.remove("hidden"); $("tamper-lock-detail").textContent = state.ledgerErrors[0] || "Hash chain check failed."; }
+  $("btn-restore-ledger").classList.toggle("hidden", !(lsGet(K_BACKUP) || !state.ledgerValid));
+  $("reenroll-box").classList.toggle("hidden", !(state.reenroll && state.reenroll.approved));
+}
+function renderLocator() {
+  const q = state.search.trim().toLowerCase();
+  const items = state.items.filter((it) => (state.filter === "all" || it.source === state.filter) &&
+    (!q || (it.name + " " + it.subtitle).toLowerCase().includes(q)));
+  const list = $("locator-list");
+  if (!items.length) { list.innerHTML = '<div class="sub">No matching items.</div>'; return; }
+  list.innerHTML = items.map((it) => {
+    const url = safeHttpUrl(it.url);
+    const open = url ? '<a class="open-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">Open ↗</a>' : '<span class="badge badge-neutral">Local</span>';
+    return '<div class="item' + (state.highlightId === it.id ? " highlight" : "") + '"><div class="item-name">' + escapeHtml(it.name) + ' <span class="badge badge-neutral">' + escapeHtml(it.source) + '</span></div>' +
+      '<div class="meta">' + escapeHtml(it.subtitle) + '</div><div class="actions">' + open +
+      '<button class="btn btn-sm" data-act="EDIT" data-id="' + escapeHtml(it.id) + '">Edit (Sim)</button>' +
+      '<button class="btn btn-sm btn-danger-outline" data-act="DELETE" data-id="' + escapeHtml(it.id) + '">Delete (Sim)</button>' +
+      '<button class="btn btn-sm btn-ghost" data-act="SEND" data-id="' + escapeHtml(it.id) + '">Send (Sim)</button></div></div>';
+  }).join("");
+  list.querySelectorAll("button[data-act]").forEach((btn) => btn.addEventListener("click", () => {
+    const it = state.items.find((i) => i.id === btn.dataset.id);
+    if (it) queueAction(btn.dataset.act, it);
+  }));
+}
+function renderCard() {
+  const a = state.pending;
+  $("guardian-empty").classList.toggle("hidden", !!a);
+  $("guardian-card").classList.toggle("hidden", !a);
+  if (!a) return;
+  $("card-action-type").textContent = a.type;
+  const r = $("card-risk"); r.textContent = "RISK: " + a.risk; r.className = "badge " + (a.risk === "HIGH" ? "badge-risk-high" : "badge-risk-med");
+  $("card-title").textContent = a.title;
+  const url = safeHttpUrl(a.url);
+  $("card-target").innerHTML = escapeHtml(a.target) + (url ? ' (<a class="open-link" style="min-height:32px;padding:2px 8px" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">View ↗</a>)' : "");
+  $("card-reversibility").textContent = a.reversibility;
+  $("card-summary-hash").textContent = a.summaryHash;
+  $("card-diff").textContent = a.exactChange;
+  const busy = state.authInFlight || a.consumed || !state.ledgerValid || !a.prepared;
+  $("btn-approve-bio").disabled = busy;
+  $("btn-timeout-test").disabled = busy;
+  $("btn-deny-action").disabled = state.authInFlight || a.consumed || !state.ledgerValid;
+}
+function renderSandbox() {
+  $("sandbox-count").textContent = state.sandbox.length + " simulated operation(s)";
+  $("sandbox-list").innerHTML = state.sandbox.length ? state.sandbox.slice().reverse().map((op) =>
+    '<div class="sb"><span class="badge badge-approved">EXECUTED (SIMULATED)</span> <strong>' + escapeHtml(op.title) + '</strong><div class="sub">' +
+    escapeHtml(formatET(op.executedAt)) + ' · Ledger ID <code>' + escapeHtml(op.ledgerId) + '</code></div></div>').join("")
+    : '<div class="sub">No simulated actions executed yet.</div>';
+}
+function renderLedger() {
+  $("ledger-count-badge").textContent = state.ledger.length + " entries";
+  const list = $("ledger-list");
+  if (!state.ledger.length) { list.innerHTML = '<div class="sub">Ledger is empty. Enroll Face ID to record the first entry.</div>'; return; }
+  list.innerHTML = state.ledger.slice().reverse().map((e) => {
+    const r = e.approval_result;
+    const cls = r === "APPROVED" ? "badge-approved" : r === "ENROLLED" ? "badge-enrolled" : r === "INTENT" ? "badge-intent" : r === "DENIED" ? "badge-denied" : "badge-unverifiable";
+    const bio = e.webauthn ? "UV=" + e.webauthn.uv + " · sig=" + (e.webauthn.signatureVerified ? "ES256-OK" : "n/a") + " · ctr=" + e.webauthn.signCount : "No WebAuthn signature";
+    return '<div class="entry' + ((e.reason || "").includes("[TAMPERED") ? " tampered" : "") + '"><div class="entry-top"><span class="badge ' + cls + '">' + escapeHtml(r) + '</span><span class="sub">' + escapeHtml(formatET(e.timestamp)) + '</span></div>' +
+      '<div><strong>' + escapeHtml(e.action && e.action.type) + '</strong> — ' + escapeHtml(e.action && e.action.target) + '</div>' +
+      '<div class="kv">' + escapeHtml(e.reason) + '</div><div class="kv">ID: <code>' + escapeHtml(e.id) + '</code></div>' +
+      '<div class="kv">Auth: <code>' + escapeHtml(bio) + '</code></div>' +
+      '<div class="kv">prev: <code>' + escapeHtml((e.prev_hash || "").slice(0, 12)) + '…</code> · hash: <code>' + escapeHtml((e.entry_hash || "").slice(0, 12)) + '…</code></div></div>';
+  }).join("");
+}
+
+// ---------- Sources ----------
+function seedGitHubItems() {
+  const out = [];
+  for (const r of GITHUB_SEED.repos) {
+    out.push({ id: "gh-repo-" + r.name, source: "github", name: r.fullName, subtitle: r.description, url: safeHttpUrl(r.url), repo: r.name, path: "" });
+    for (const f of r.files) out.push({ id: "gh-file-" + r.name + "-" + f.path, source: "github", name: r.name + " / " + f.path, subtitle: "GitHub " + f.type + " · built-in snapshot", url: safeHttpUrl("https://github.com/gpf2td82hk-hue/" + r.name + (f.type === "dir" ? "/tree/main/" : "/blob/main/") + f.path), repo: r.name, path: f.path });
+  }
+  return out;
+}
+async function loadGitHub(force) {
+  const note = $("github-status-note");
+  const now = Date.now();
+  const cached = loadJson(K_GH, null);
+  if (force && now - state.lastGhRefresh < 30000) { note.textContent = "GitHub refresh cooldown (30s) to respect public API limits."; return null; }
+  if (!force && cached && Array.isArray(cached.items) && now - cached.fetchedAt < 10 * 60 * 1000) {
+    note.textContent = "GitHub: cached public listing (refreshes at most every 10 min)."; return cached.items;
+  }
+  state.lastGhRefresh = now;
+  try {
+    const repos = ["seraphim-card", "Seraphim-s-repository-1-"];
+    const results = await Promise.all(repos.map(async (repo) => {
+      const res = await fetch("https://api.github.com/repos/gpf2td82hk-hue/" + repo + "/contents", { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return { repo, files: await res.json() };
+    }));
+    const items = [];
+    for (const { repo, files } of results) {
+      items.push({ id: "gh-repo-" + repo, source: "github", name: "gpf2td82hk-hue/" + repo, subtitle: "Public GitHub repository · " + (Array.isArray(files) ? files.length : 0) + " root item(s)", url: "https://github.com/gpf2td82hk-hue/" + repo, repo, path: "" });
+      if (Array.isArray(files)) for (const f of files) items.push({
+        id: "gh-file-" + repo + "-" + f.path, source: "github", name: repo + " / " + f.path,
+        subtitle: "GitHub " + f.type + (typeof f.size === "number" ? " · " + f.size + " bytes" : ""),
+        url: safeHttpUrl(f.html_url) || safeHttpUrl("https://github.com/gpf2td82hk-hue/" + repo + "/blob/main/" + f.path), repo, path: String(f.path || ""),
+      });
+    }
+    try { localStorage.setItem(K_GH, JSON.stringify({ fetchedAt: now, items })); } catch {}
+    note.textContent = "GitHub live: public API (no token), cached 10 min.";
+    return items;
+  } catch (e) {
+    if (cached && Array.isArray(cached.items)) { note.textContent = "GitHub public API unavailable (" + e.message + ") — showing last cached listing."; return cached.items; }
+    note.textContent = "GitHub public API unavailable (" + e.message + ") — showing built-in snapshot.";
+    return seedGitHubItems();
+  }
+}
+async function loadSources(force) {
+  const gh = (await loadGitHub(force)) || state.items.filter((i) => i.source === "github");
+  const notion = NOTION_SEED.map((p) => ({ id: "notion-" + p.id, source: "notion", name: p.title, subtitle: p.classification + " · edited " + formatET(p.lastEdited) + " · " + p.summary, url: safeHttpUrl(p.url) }));
+  const ws = WORKSPACE_SEED.map((w) => ({ id: "ws-" + w.name, source: "workspace", name: w.name, subtitle: w.category + " · " + w.path, url: null }));
+  state.items = [...gh, ...notion, ...ws];
+  renderLocator();
+}
+
+// ---------- Queue action (prepares summary hash + challenge BEFORE any tap) ----------
+async function queueAction(type, item) {
+  if (state.authInFlight) return;
+  clearFeedback();
+  const actionId = uuidv7();
+  let title, exactChange, reversibility, risk;
+  const nm = item.path || item.name;
+  if (type === "EDIT") {
+    title = "Simulated Edit: " + item.name;
+    exactChange = "--- a/" + nm + "\n+++ b/" + nm + " (SIMULATED SANDBOX)\n@@ -1,2 +1,4 @@\n # " + item.name + "\n+<!-- Approved via SERAPHIM Guardian Face ID gate on " + new Date().toISOString() + " -->\n+Status: Verified by George Michael Adames (dry-run sandbox only)";
+    reversibility = "Reversible (simulated sandbox; live copy untouched)"; risk = "MEDIUM";
+  } else if (type === "DELETE") {
+    title = "Simulated Delete: " + item.name;
+    exactChange = "DELETE TARGET (SIMULATED DRY-RUN): " + item.name + "\nReal item at " + (item.url || item.subtitle) + " will NOT be deleted.";
+    reversibility = "Irreversible if live — simulated here only"; risk = "HIGH";
+  } else {
+    title = "Simulated External Send: " + item.name;
+    exactChange = "SEND (SIMULATED DRY-RUN):\nSubject: SERAPHIM Reference — " + item.name + "\nLink: " + (item.url || item.subtitle) + "\nNo real message is sent.";
+    reversibility = "Irreversible once sent if live — simulated here only"; risk = "HIGH";
+  }
+  const summary = { actionId, type, target: item.name, source: item.source, url: safeHttpUrl(item.url), exactChange, reversibility, risk, simulated: true };
+  const summaryHash = await sha256Hex(canonicalJson(summary));
+  const prepared = await prepareChallenge(actionId, summaryHash);
+  state.pending = { ...summary, title, summaryHash, prepared, consumed: false };
+  state.highlightId = item.id;
+  renderLocator(); renderCard();
+  await prepareIntents(); renderCard();
+  if (String(item.name).includes("seraphim-card")) { markStep(2); if (type === "EDIT") markStep(3); }
+  $("guardian-section").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function reprepare(a) { a.prepared = await prepareChallenge(a.actionId, a.summaryHash); renderCard(); }
+
+// ---------- Approve (tap handler: NO await before navigator.credentials.get) ----------
+function onApproveTap(timeoutMs) {
+  if (state.authInFlight) return;
+  const a = state.pending;
+  if (!a || a.consumed) return;
+  clearFeedback();
+  if (!state.ledgerValid) { showFeedback("err", "BLOCKED (Fail-Closed): ENOCH ledger failed verification. Restore the clean ledger first."); return; }
+  const snap = { ...a };
+  const act = { id: snap.actionId, type: snap.type, target: snap.target, source: snap.source, simulated: true };
+
+  // Two-phase logging, phase 1: INTENT written synchronously to localStorage. Failure => abort before any prompt.
+  const intent = takePrepared(snap.timeoutIntents[timeoutMs]);
+  if (!intent) { showFeedback("err", "✕ BLOCKED (Fail-Closed): ENOCH INTENT entry not ready. Nothing executed. Tap again in a moment."); prepareIntents().then(renderCard); return; }
+  try { commitEntrySync(intent); }
+  catch (e) { showFeedback("err", "✕ BLOCKED (Fail-Closed): ENOCH INTENT write failed (" + e.message + "). Nothing executed."); prepareIntents(); return; }
+
+  if (!webauthnAvailable() || !state.owner) {
+    const reason = !webauthnAvailable() ? "Face ID / WebAuthn unavailable (needs HTTPS in Safari, not Files app or file://). Fail-closed: nothing executed."
+      : "No enrolled owner Face ID. Enroll first. Fail-closed: nothing executed.";
+    const u = takePrepared(snap.unavailEntries[timeoutMs + "|" + (webauthnAvailable() ? "noowner" : "nowa")]);
+    try { if (u) commitEntrySync(u); } catch (e) {}
+    showFeedback("warn", "✕ UNVERIFIABLE (Fail-Closed): " + reason);
+    prepareIntents();
+    return;
+  }
+
+  let started;
+  try { started = startAssertion(state.owner, snap.prepared, timeoutMs); }
+  catch (e) { showFeedback("err", "✕ BLOCKED (Fail-Closed): could not record single-use challenge (" + e.message + "). Nothing executed."); prepareIntents(); return; }
+
+  state.authInFlight = true; renderCard();
+  showFeedback("warn", "Waiting for Face ID… (" + Math.round(timeoutMs / 1000) + "s limit)");
+
+  (async () => {
+    try {
+      const res = await finishAssertion(state.owner, snap.prepared, started);
+      // Two-phase logging, phase 2: result entry. If the write fails, the action is NOT executed.
+      let resultEntry;
+      try {
+        if (res.ok) resultEntry = await appendStrict({ action: act, summaryHash: snap.summaryHash, approvalResult: "APPROVED", reason: "Verified owner passkey ES256 signature, single-use challenge bound to summary hash, UV=true. Executed in simulated sandbox.", webauthn: res.proof });
+        else await appendStrict({ action: act, summaryHash: snap.summaryHash, approvalResult: res.result, reason: res.reason, webauthn: null });
+      } catch (e) {
+        showFeedback("err", "✕ BLOCKED (Fail-Closed): ENOCH ledger write failed (" + e.message + "). Action NOT executed." + (res.ok ? " (Face ID had verified.)" : ""));
+        return;
+      }
+      if (res.ok) {
+        try { saveOwnerStrict({ ...state.owner, signCount: res.signCount }); } catch (e) { /* counter not persisted; single-use challenges still prevent replay */ }
+        a.consumed = true;
+        state.sandbox.push({ ...snap, executedAt: resultEntry.timestamp, ledgerId: resultEntry.id });
+        renderSandbox();
+        showFeedback("ok", "✓ APPROVED & EXECUTED (SIMULATED): Face ID + ES256 signature verified. Logged to ENOCH (" + resultEntry.id + ").");
+        markStep(4);
+      } else {
+        showFeedback(res.result === "DENIED" ? "err" : "warn", "✕ " + res.result + " (Fail-Closed): " + res.reason);
+        markStep(5);
+      }
+    } catch (e) {
+      showFeedback("err", "✕ UNVERIFIABLE (Fail-Closed): unexpected error (" + ((e && e.message) || e) + "). Nothing executed.");
+    } finally {
+      state.authInFlight = false;
+      try { await reprepare(a); } catch (e) {}
+      await prepareIntents();
+      await refreshLedgerValidity(false);
+    }
+  })();
+}
+
+// Prepared (pre-hashed) entries so the INTENT can be committed synchronously inside the tap handler.
+const _prepared = new Map();
+function takePrepared(id) { if (!id) return null; const e = _prepared.get(id); _prepared.delete(id); return e || null; }
+function commitEntrySync(entry) {
+  const prev = state.ledger.length ? state.ledger[state.ledger.length - 1].entry_hash : GENESIS;
+  if (entry.prev_hash !== prev) throw new Error("ledger changed since entry was prepared");
+  const next = [...state.ledger, entry];
+  persistLedgerStrict(next);
+  state.ledger = next;
+  renderLedger();
+}
+let _prepSeq = 0;
+async function prepareIntents() {
+  await prepareReenroll();
+  const a = state.pending;
+  if (!a || a.consumed) return;
+  const act = { id: a.actionId, type: a.type, target: a.target, source: a.source, simulated: true };
+  a.timeoutIntents = {}; a.unavailEntries = {};
+  for (const t of [60000, 3000]) {
+    const intent = await buildEntry(state.ledger, { action: act, summaryHash: a.summaryHash, approvalResult: "INTENT", reason: "Guardian Gate paused for owner Face ID (timeout " + Math.round(t / 1000) + "s).", webauthn: null });
+    const iid = "p" + (++_prepSeq); _prepared.set(iid, intent); a.timeoutIntents[t] = iid;
+    for (const [k, reason] of [["nowa", "Face ID / WebAuthn unavailable (needs HTTPS in Safari, not Files app or file://). Fail-closed: nothing executed."], ["noowner", "No enrolled owner Face ID. Enroll first. Fail-closed: nothing executed."]]) {
+      const u = await buildEntry([...state.ledger, intent], { action: act, summaryHash: a.summaryHash, approvalResult: "UNVERIFIABLE", reason, webauthn: null });
+      const uid = "p" + (++_prepSeq); _prepared.set(uid, u); a.unavailEntries[t + "|" + k] = uid;
+    }
+  }
+}
+async function prepareReenroll() {
+  if (!state.owner) { state.reenroll = null; return; }
+  if (state.reenroll && state.reenroll.approved) return;
+  const actionId = uuidv7();
+  const summaryHash = await sha256Hex(canonicalJson({ actionId, type: "RE_ENROLL_OWNER", existingCredentialId: state.owner.credentialId, owner: state.owner.ownerName }));
+  const prepared = await prepareChallenge(actionId, summaryHash);
+  const intent = await buildEntry(state.ledger, { action: { id: actionId, type: "RE_ENROLL", target: state.owner.ownerName, source: "guardian-identity", simulated: false }, summaryHash, approvalResult: "INTENT", reason: "Re-enrollment requested; current owner Face ID required first.", webauthn: null });
+  const iid = "p" + (++_prepSeq); _prepared.set(iid, intent);
+  state.reenroll = { actionId, summaryHash, prepared, intentId: iid, approved: false };
+}
+
+// ---------- Enroll / re-enroll (tap handler: no await before WebAuthn) ----------
+function onEnrollTap() {
+  if (state.authInFlight) return;
+  clearFeedback();
+  if (!state.ledgerValid) { showFeedback("err", "BLOCKED (Fail-Closed): ENOCH ledger is tampered. Restore it before enrolling."); return; }
+  if (!webauthnAvailable()) { showFeedback("warn", "✕ UNVERIFIABLE: Face ID / WebAuthn unavailable. It needs an HTTPS page in Safari (not the Files app or file://)."); return; }
+
+  if (!state.owner) {
+    let started;
+    try { started = startRegistration("George Michael Adames (Geo)"); }
+    catch (e) { showFeedback("err", "Enrollment could not start: " + e.message); return; }
+    state.authInFlight = true;
+    (async () => {
+      try {
+        const res = await finishRegistration(started);
+        await recordEnrollment(res, "ENROLL");
+      } finally { state.authInFlight = false; renderHeader(); await prepareReenroll(); await prepareIntents(); }
+    })();
+    return;
+  }
+
+  // Re-enrollment: current credential must approve first.
+  const r = state.reenroll;
+  if (!r || r.approved) { showFeedback("warn", "Re-enrollment not ready. Tap again in a moment."); prepareReenroll(); return; }
+  const intent = takePrepared(r.intentId);
+  if (!intent) { showFeedback("err", "✕ BLOCKED (Fail-Closed): ENOCH INTENT entry not ready. Tap again in a moment."); prepareReenroll(); return; }
+  try { commitEntrySync(intent); }
+  catch (e) { showFeedback("err", "✕ BLOCKED (Fail-Closed): ENOCH INTENT write failed (" + e.message + ")."); prepareReenroll(); return; }
+  let started;
+  try { started = startAssertion(state.owner, r.prepared, 60000); }
+  catch (e) { showFeedback("err", "✕ RE-ENROLLMENT BLOCKED (Fail-Closed): " + e.message); prepareReenroll(); return; }
+  state.authInFlight = true;
+  showFeedback("warn", "Confirm with your CURRENT Face ID to allow re-enrollment…");
+  (async () => {
+    try {
+      const res = await finishAssertion(state.owner, r.prepared, started);
+      const act = { id: r.actionId, type: "RE_ENROLL", target: state.owner.ownerName, source: "guardian-identity", simulated: false };
+      if (res.ok) {
+        try { await appendStrict({ action: act, summaryHash: r.summaryHash, approvalResult: "APPROVED", reason: "Current owner Face ID approved re-enrollment. New passkey not registered yet.", webauthn: res.proof }); }
+        catch (e) { showFeedback("err", "✕ BLOCKED (Fail-Closed): ENOCH write failed (" + e.message + "). Re-enrollment not allowed."); return; }
+        try { saveOwnerStrict({ ...state.owner, signCount: res.signCount }); } catch (e) {}
+        state.reenroll = { ...r, approved: true };
+        showFeedback("ok", "Current Face ID approved. Tap \"Register New Face ID Passkey\" to finish.");
+      } else {
+        try { await appendStrict({ action: act, summaryHash: r.summaryHash, approvalResult: res.result, reason: "Re-enrollment blocked — current owner Face ID failed: " + res.reason, webauthn: null }); } catch (e) {}
+        showFeedback("err", "✕ RE-ENROLLMENT BLOCKED (Fail-Closed): current owner Face ID required. " + res.reason);
+      }
+    } finally {
+      state.authInFlight = false;
+      await refreshLedgerValidity(false);
+      if (!(state.reenroll && state.reenroll.approved)) { state.reenroll = null; await prepareReenroll(); }
+      await prepareIntents();
+      renderHeader();
+    }
+  })();
+}
+function onReenrollNewTap() {
+  if (state.authInFlight || !(state.reenroll && state.reenroll.approved)) return;
+  let started;
+  try { started = startRegistration("George Michael Adames (Geo)"); }
+  catch (e) { showFeedback("err", "Could not start: " + e.message); return; }
+  state.authInFlight = true;
+  (async () => {
+    try {
+      const res = await finishRegistration(started);
+      await recordEnrollment(res, "RE_ENROLL");
+    } finally {
+      state.authInFlight = false;
+      if (state.reenroll) state.reenroll.approved = false;
+      state.reenroll = null;
+      renderHeader(); await prepareReenroll(); await prepareIntents();
+    }
+  })();
+}
+async function recordEnrollment(res, kind) {
+  if (res.ok) {
+    try {
+      await appendStrict({ action: { type: kind, target: res.record.ownerName, source: "guardian-identity", simulated: false },
+        summaryHash: await sha256Hex(canonicalJson({ type: kind, credentialId: res.record.credentialId })), approvalResult: "ENROLLED",
+        reason: (kind === "RE_ENROLL" ? "Owner passkey replaced after current Face ID approval" : "Sole owner platform passkey enrolled") + " (ES256, UP=true, UV=true).",
+        webauthn: { credentialId: res.record.credentialId, uv: true, signatureVerified: true, signCount: res.record.signCount } });
+      saveOwnerStrict(res.record);
+    } catch (e) { showFeedback("err", "✕ Enrollment not saved (Fail-Closed): " + e.message); return; }
+    state.owner = res.record;
+    markStep(1);
+    showFeedback("ok", "Face ID passkey enrolled for " + res.record.ownerName + ".");
+  } else {
+    try { await appendStrict({ action: { type: kind, target: "George Michael Adames (Geo)", source: "guardian-identity", simulated: false }, summaryHash: await sha256Hex(canonicalJson({ type: kind, failed: true, at: Date.now() })), approvalResult: res.result, reason: res.reason, webauthn: null }); } catch (e) {}
+    showFeedback(res.result === "DENIED" ? "err" : "warn", "✕ Enrollment " + res.result + " (Fail-Closed): " + res.reason);
+  }
+  await refreshLedgerValidity(false);
+}
+
+// ---------- Deny ----------
+async function onDeny() {
+  if (state.authInFlight) return;
+  const a = state.pending;
+  if (!a || a.consumed) return;
+  if (!state.ledgerValid) { showFeedback("err", "BLOCKED: ENOCH ledger is tampered. Restore it first."); return; }
+  state.authInFlight = true; renderCard();
+  try {
+    await appendStrict({ action: { id: a.actionId, type: a.type, target: a.target, source: a.source, simulated: true }, summaryHash: a.summaryHash, approvalResult: "DENIED", reason: "Explicitly denied by owner at Guardian Gate. Nothing executed.", webauthn: null });
+    a.consumed = true;
+    showFeedback("err", "✕ DENIED: rejected by owner. Nothing executed; recorded in ENOCH.");
+    markStep(5);
+  } catch (e) { showFeedback("err", "ENOCH write failed (" + e.message + "). Nothing executed."); }
+  finally { state.authInFlight = false; await prepareIntents(); renderCard(); await refreshLedgerValidity(false); }
+}
+
+// ---------- Ledger tools ----------
+async function onTamper() {
+  if (state.authInFlight) return;
+  if (!state.ledger.length) { showFeedback("warn", "Create at least one ENOCH entry first (enroll or approve/deny)."); return; }
+  if (lsGet(K_BACKUP)) { showFeedback("warn", "Ledger is already tampered. Restore it first."); return; }
+  try {
+    lsSetStrict(K_BACKUP, JSON.stringify(state.ledger));
+    const clone = JSON.parse(JSON.stringify(state.ledger));
+    let i = clone.findIndex((e) => e.approval_result === "APPROVED"); if (i === -1) i = clone.length - 1;
+    clone[i].reason = (clone[i].reason || "") + " [TAMPERED BY UNAUTHORIZED EDIT]";
+    persistLedgerStrict(clone);
+    state.ledger = clone;
+  } catch (e) { showFeedback("err", "Tamper demo could not write: " + e.message); return; }
+  renderLedger(); await refreshLedgerValidity(true); markStep(7);
+  $("tamper-lock-banner").scrollIntoView({ behavior: "smooth" });
+}
+async function onRestore() {
+  if (state.authInFlight) return;
+  const raw = lsGet(K_BACKUP); if (!raw) return;
+  try { const clean = JSON.parse(raw); persistLedgerStrict(clean); state.ledger = clean; localStorage.removeItem(K_BACKUP); }
+  catch (e) { showFeedback("err", "Restore failed: " + e.message); return; }
+  renderLedger(); await refreshLedgerValidity(true); await prepareIntents(); renderCard();
+}
+function onExport() {
+  const json = JSON.stringify(state.ledger, null, 2) + "\n";
+  $("export-text").value = json;
+  try { $("export-link").href = URL.createObjectURL(new Blob([json], { type: "application/json" })); } catch (e) {}
+  $("export-box").classList.remove("hidden");
+}
+
+// ---------- Wiring ----------
+function findReadme() { return state.items.find((i) => i.id === "gh-file-seraphim-card-README.md") || state.items.find((i) => i.source === "github"); }
+function wire() {
+  $("btn-enroll-top").addEventListener("click", onEnrollTap);
+  $("step-1").addEventListener("click", onEnrollTap);
+  $("btn-reenroll-new").addEventListener("click", onReenrollNewTap);
+  $("btn-reenroll-cancel").addEventListener("click", () => { if (state.reenroll) state.reenroll.approved = false; state.reenroll = null; renderHeader(); prepareReenroll(); });
+  $("btn-approve-bio").addEventListener("click", () => onApproveTap(60000));
+  $("btn-timeout-test").addEventListener("click", () => onApproveTap(3000));
+  $("btn-deny-action").addEventListener("click", onDeny);
+  $("btn-verify-ledger").addEventListener("click", () => refreshLedgerValidity(true));
+  $("step-6").addEventListener("click", () => { refreshLedgerValidity(true); $("ledger-verify-box").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  $("btn-tamper-demo").addEventListener("click", onTamper);
+  $("step-7").addEventListener("click", onTamper);
+  $("btn-restore-ledger").addEventListener("click", onRestore);
+  $("btn-restore-banner").addEventListener("click", onRestore);
+  $("btn-export-ledger").addEventListener("click", onExport);
+  $("btn-refresh-github").addEventListener("click", () => loadSources(true));
+  $("locator-search").addEventListener("input", (e) => { state.search = e.target.value; renderLocator(); });
+  document.querySelectorAll(".tab[data-source]").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab[data-source]").forEach((x) => x.classList.remove("active"));
+    t.classList.add("active"); state.filter = t.dataset.source; renderLocator();
+  }));
+  $("step-2").addEventListener("click", () => {
+    state.filter = "github"; state.search = "seraphim-card"; $("locator-search").value = "seraphim-card";
+    document.querySelectorAll(".tab[data-source]").forEach((t) => t.classList.toggle("active", t.dataset.source === "github"));
+    const r = findReadme(); if (r) state.highlightId = r.id;
+    renderLocator(); markStep(2);
+    $("locator-list").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("step-3").addEventListener("click", () => { const r = findReadme(); if (r) queueAction("EDIT", r); });
+  // Step 4/5 are shortcuts that QUEUE the action; the Face ID prompt itself must come from the Approve/Deny button tap.
+  $("step-4").addEventListener("click", async () => {
+    if (!state.pending || state.pending.consumed) { const r = findReadme(); if (r) await queueAction("EDIT", r); }
+    else $("guardian-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (state.pending && !state.pending.consumed) showFeedback("warn", "Review the summary, then tap \"Approve with Face ID\".");
+  });
+  $("step-5").addEventListener("click", async () => {
+    if (!state.pending || state.pending.consumed) { const r = findReadme(); if (r) await queueAction("DELETE", r); }
+    if (state.pending && !state.pending.consumed) showFeedback("warn", "Tap \"Deny Action\" to deny, \"Approve with Face ID\" and cancel the Face ID sheet to test cancellation, or \"Test Timeout (3s)\".");
+  });
+}
+function checkEnv() {
+  const w = $("env-warn");
+  const proto = window.location.protocol;
+  if (proto === "file:") { w.textContent = "This page was opened from a file (file://). Face ID will not work here. Open the HTTPS link in Safari instead."; w.classList.remove("hidden"); }
+  else if (!window.isSecureContext) { w.textContent = "This page is not a secure context. Face ID requires HTTPS."; w.classList.remove("hidden"); }
+  else if (!webauthnAvailable()) { w.textContent = "This browser does not support WebAuthn passkeys, so approvals will be UNVERIFIABLE (fail-closed)."; w.classList.remove("hidden"); }
+}
+async function init() {
+  wire(); checkEnv();
+  renderLedger(); renderSandbox();
+  await refreshLedgerValidity(false);
+  await loadSources(false);
+  await prepareReenroll();
+  renderHeader();
+  // Re-prepare INTENT entries whenever the ledger changes head (cheap polling of head hash avoided; prepare after each op instead).
+}
+init();
+// Debug/test hook (read-only view of state for automated tests)
+window.__seraphim = { state, verifyLedger, canonicalJson };
+</script>
+</body>
+</html>
