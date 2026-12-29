@@ -192,6 +192,8 @@
     .chapter small { color: var(--ice); font: 700 10px/1 ui-monospace, monospace; letter-spacing: .18em; }
     .chapter h2 { margin: 38px 0 10px; font-family: Georgia, serif; font-weight: 400; font-size: 26px; }
     .chapter p { color: var(--muted); line-height: 1.55; }
+    .chapter-open { color: var(--gold); font-size: 13px; text-decoration: none; }
+    .chapter-open:hover, .chapter-open:focus-visible { text-decoration: underline; }
     .readout {
       margin: 0 0 72px;
       min-height: 180px;
@@ -256,16 +258,19 @@
           <small>01 // FOUNDATION</small>
           <h2>Human first</h2>
           <p>Governance, consent, and accountability at the core.</p>
+          <a class="chapter-open" href="chapters/01-foundation.html">Read chapter &rarr;</a>
         </article>
         <article class="chapter" tabindex="0" data-title="The constellation" data-text="Specialized agents operate as a coordinated constellation. Each role has a visible purpose, bounded authority, and a traceable record of action.">
           <small>02 // AGENTS</small>
           <h2>Many minds</h2>
           <p>Distributed capabilities aligned around a shared mission.</p>
+          <a class="chapter-open" href="chapters/02-agents.html">Read chapter &rarr;</a>
         </article>
         <article class="chapter" tabindex="0" data-title="The memory layer" data-text="Useful memory must remain portable, protected, and understandable. SERAPHIM treats memory as evidence: persistent when useful, isolated when sensitive, and always under control.">
           <small>03 // MEMORY</small>
           <h2>Nothing lost</h2>
           <p>Private context becomes durable, controlled intelligence.</p>
+          <a class="chapter-open" href="chapters/03-memory.html">Read chapter &rarr;</a>
         </article>
       </section>
       <section class="readout" id="readout" aria-live="polite">
@@ -340,6 +345,7 @@
     document.querySelectorAll('.chapter').forEach(chapter => {
       chapter.addEventListener('click', () => selectChapter(chapter));
       chapter.addEventListener('keydown', event => {
+        if (event.target !== chapter) return;
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           selectChapter(chapter);
