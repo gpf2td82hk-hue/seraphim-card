@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SERAPHIM // Lore Archive</title>
+  <meta name="theme-color" content="#050814">
+  <meta name="description" content="Explore the Seraphim lore archive and system architecture.">
+  <style>
+    :root {
+      --void: #050814;
+      --panel: rgba(11, 18, 42, .78);
+      --gold: #d8b968;
+      --ice: #a8d8e8;
+      --text: #f4f1e8;
+      --muted: #9da7b8;
+      --line: rgba(216, 185, 104, .24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background: radial-gradient(circle at 72% 18%, rgba(39, 80, 112, .22), transparent 28rem),
+                  linear-gradient(180deg, #070b1d 0%, var(--void) 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .75;
+    }
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+    nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .28em;
+    }
+    .sigil {
+      width: 32px;
+      aspect-ratio: 1;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(216, 185, 104, .16);
+    }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--text);
+      border-color: var(--line);
+      outline: none;
+    }
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 48px;
+      padding: 64px 0;
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font: 700 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 16px 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 8vw, 88px);
+      font-weight: 400;
+      line-height: .92;
+      letter-spacing: -.055em;
+    }
+    .hero p {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.7;
+    }
+    .controls { display: flex; gap: 10px; margin-top: 28px; }
+    .control {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 11, 28, .72);
+      color: var(--text);
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+    .control.primary {
+      background: linear-gradient(135deg, #ead9a8, #b89243);
+      color: #090d20;
+      border-color: transparent;
+      font-weight: 800;
+    }
+    .control:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .orb {
+      position: relative;
+      width: min(420px, 86vw);
+      aspect-ratio: 1;
+      margin-inline: auto;
+      border-radius: 50%;
+      border: 1px solid rgba(168, 216, 232, .22);
+      background:
+        radial-gradient(circle at 42% 38%, rgba(234, 217, 168, .24), transparent 8%),
+        radial-gradient(circle at 50% 50%, rgba(39, 88, 125, .28), transparent 43%),
+        repeating-radial-gradient(circle, transparent 0 34px, rgba(216, 185, 104, .06) 35px 36px);
+      box-shadow: inset 0 0 80px rgba(66, 141, 170, .12), 0 0 70px rgba(62, 123, 148, .08);
+      animation: breathe 6s ease-in-out infinite;
+    }
+    .orb::before, .orb::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(18deg);
+      animation: orbit 10s linear infinite;
+    }
+    .orb::after { inset: 22%; animation-duration: 7s; animation-direction: reverse; }
+    .core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 26%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font: 700 11px/1 ui-monospace, monospace;
+      letter-spacing: .16em;
+      box-shadow: 0 0 36px rgba(216, 185, 104, .16);
+    }
+    @keyframes orbit { to { transform: rotateX(68deg) rotateZ(378deg); } }
+    @keyframes breathe { 50% { transform: scale(1.025); filter: brightness(1.08); } }
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-bottom: 72px;
+    }
+    .chapter {
+      min-height: 210px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: .3s ease;
+    }
+    .chapter:hover, .chapter.active {
+      transform: translateY(-6px);
+      border-color: rgba(216, 185, 104, .7);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+    .chapter small { color: var(--ice); font: 700 10px/1 ui-monospace, monospace; letter-spacing: .18em; }
+    .chapter h2 { margin: 38px 0 10px; font-family: Georgia, serif; font-weight: 400; font-size: 26px; }
+    .chapter p { color: var(--muted); line-height: 1.55; }
+    .readout {
+      margin: 0 0 72px;
+      min-height: 180px;
+      padding: 28px;
+      border-left: 1px solid var(--gold);
+      background: linear-gradient(90deg, rgba(216, 185, 104, .07), transparent);
+    }
+    .readout h2 { margin: 8px 0 12px; font-family: Georgia, serif; font-size: 34px; font-weight: 400; }
+    .readout p { max-width: 760px; color: var(--muted); line-height: 1.75; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    @media (max-width: 760px) {
+      nav { height: 68px; }
+      .nav-links a { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 44px 0 32px; }
+      .orb { width: 280px; }
+      .chapters { grid-template-columns: 1fr; }
+      .chapter { min-height: 170px; }
+      footer { gap: 20px; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      canvas, .orb, .orb::before, .orb::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="shell">
+    <nav aria-label="Lore navigation">
+      <div class="mark"><span class="sigil">GA</span><span>SERAPHIM</span></div>
+      <div class="nav-links">
+        <a href="../">Card</a>
+        <a href="#chapters">Archive</a>
+        <a href="mailto:gbittheapple2nd188@mail.grokbot.com">Transmit</a>
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">System archive // 001</div>
+          <h1>Governed intelligence, with a soul.</h1>
+          <p>SERAPHIM is a privacy-first multi-agent ecosystem: a coordinated architecture for trust, memory, and accountable action.</p>
+          <div class="controls">
+            <button class="control primary" type="button" data-jump="chapters">Enter archive</button>
+            <button class="control" type="button" id="motion">Pause field</button>
+          </div>
+        </div>
+        <div class="orb" aria-label="SERAPHIM system core">
+          <div class="core">CORE</div>
+        </div>
+      </section>
+      <section class="chapters" id="chapters" aria-label="Lore chapters">
+        <article class="chapter active" tabindex="0" data-title="The first principle" data-text="Intelligence should expand human agency without dissolving human responsibility. SERAPHIM begins with governance as an architectural feature, not an afterthought.">
+          <small>01 // FOUNDATION</small>
+          <h2>Human first</h2>
+          <p>Governance, consent, and accountability at the core.</p>
+        </article>
+        <article class="chapter" tabindex="0" data-title="The constellation" data-text="Specialized agents operate as a coordinated constellation. Each role has a visible purpose, bounded authority, and a traceable record of action.">
+          <small>02 // AGENTS</small>
+          <h2>Many minds</h2>
+          <p>Distributed capabilities aligned around a shared mission.</p>
+        </article>
+        <article class="chapter" tabindex="0" data-title="The memory layer" data-text="Useful memory must remain portable, protected, and understandable. SERAPHIM treats memory as evidence: persistent when useful, isolated when sensitive, and always under control.">
+          <small>03 // MEMORY</small>
+          <h2>Nothing lost</h2>
+          <p>Private context becomes durable, controlled intelligence.</p>
+        </article>
+      </section>
+      <section class="readout" id="readout" aria-live="polite">
+        <div class="eyebrow">Archive transmission</div>
+        <h2>The first principle</h2>
+        <p>Intelligence should expand human agency without dissolving human responsibility. SERAPHIM begins with governance as an architectural feature, not an afterthought.</p>
+      </section>
+    </main>
+    <footer>
+      <span>George Michael Adames // Founder &amp; Architect</span>
+      <a href="../">Return to card</a>
+    </footer>
+  </div>
+  <script>
+    const canvas = document.getElementById('field');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stars = [];
+    let running = !reduceMotion;
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.min(110, Math.floor(innerWidth / 12)) }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: Math.random() * 1.2 + .2,
+        v: Math.random() * .12 + .03,
+        a: Math.random() * .5 + .2
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      if (running) {
+        for (const star of stars) {
+          star.y += star.v;
+          if (star.y > innerHeight) star.y = 0;
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(216, 185, 104, ${star.a})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    addEventListener('resize', resize);
+    resize();
+    draw();
+
+    document.getElementById('motion').addEventListener('click', event => {
+      running = !running;
+      event.currentTarget.textContent = running ? 'Pause field' : 'Resume field';
+    });
+    document.querySelectorAll('[data-jump]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById(button.dataset.jump).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    const readout = document.getElementById('readout');
+    function selectChapter(chapter) {
+      document.querySelectorAll('.chapter').forEach(item => item.classList.remove('active'));
+      chapter.classList.add('active');
+      readout.querySelector('h2').textContent = chapter.dataset.title;
+      readout.querySelector('p').textContent = chapter.dataset.text;
+      readout.animate([
+        { opacity: .35, transform: 'translateX(-8px)' },
+        { opacity: 1, transform: 'translateX(0)' }
+      ], { duration: 360, easing: 'ease-out' });
+    }
+    document.querySelectorAll('.chapter').forEach(chapter => {
+      chapter.addEventListener('click', () => selectChapter(chapter));
+      chapter.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectChapter(chapter);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
