@@ -38,8 +38,6 @@ jobs:
         uses: actions/checkout@v5
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Verify static entry point
         run: test -f index.html
       - name: Upload artifact
