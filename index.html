@@ -4,67 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>George Michael Adames · SERAPHIM</title>
-<meta name="description" content="Digital business card of George Michael Adames, Founder &amp; Architect of SERAPHIM.">
+<meta name="description" content="Digital business card of George Michael Adames, Founder & Architect of SERAPHIM.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="George Michael Adames · SERAPHIM">
-<meta property="og:description" content="Founder &amp; Architect of SERAPHIM. Building a governed, privacy-first multi-agent AI ecosystem.">
+<meta property="og:description" content="Founder & Architect of SERAPHIM. Building a governed, privacy-first multi-agent AI ecosystem.">
 <meta name="theme-color" content="#070B1C">
 <style>
-  :root { --gold:#D4AF5A; --soft:#EAD9A8; --text:#F3EFE3; --muted:#A9A48F; }
+  :root { --gold:#D4AF5A; --soft:#EAD9A8; --text:#F3EFE3; --muted:#A9A48F; --deep:#070B1C; }
   * { box-sizing:border-box; }
   html, body { margin:0; padding:0; }
   body {
     min-height:100vh;
-    background: linear-gradient(180deg, #070B1C 0%, #0B1430 50%, #060912 100%);
-    background-attachment: fixed;
+    background: radial-gradient(ellipse at center, #0B1430 0%, var(--deep) 70%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     display:flex; align-items:center; justify-content:center;
     padding: 28px 16px;
     position:relative; overflow-x:hidden;
+    animation: boot 1.2s ease-out;
   }
-  .stars { position:absolute; top:0; left:0; width:100%; height:300px; pointer-events:none; }
+  @keyframes boot {
+    0% { opacity:0; filter:brightness(0.2); }
+    40% { opacity:0.6; }
+    100% { opacity:1; filter:brightness(1); }
+  }
+  .stars {
+    position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #D4AF5A, transparent),
+      radial-gradient(1px 1px at 40px 70px, #EAD9A8, transparent),
+      radial-gradient(1.5px 1.5px at 90px 40px, #D4AF5A, transparent),
+      radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+      radial-gradient(1px 1px at 160px 120px, #EAD9A8, transparent);
+    background-size: 200px 200px;
+    animation: starfield 60s linear infinite;
+    opacity:0.6;
+  }
+  @keyframes starfield {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+  }
+  .scanline {
+    position:absolute; top:0; left:0; width:100%; height:2px; background:linear-gradient(90deg, transparent, rgba(212,175,90,0.8), transparent);
+    animation: scan 2.5s ease-out forwards;
+    pointer-events:none; z-index:2;
+  }
+  @keyframes scan {
+    0% { top:0; opacity:1; }
+    100% { top:100%; opacity:0; }
+  }
   .card {
     position:relative; z-index:1;
     width:100%; max-width:380px;
     padding: 30px 24px 22px;
     border-radius: 24px;
-    background: linear-gradient(180deg, rgba(19,32,74,0.72), rgba(7,11,28,0.86));
-    border: 1px solid rgba(212,175,90,0.45);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(234,217,168,0.06);
+    background: linear-gradient(180deg, rgba(19,32,74,0.55), rgba(7,11,28,0.75));
+    border: 1px solid rgba(212,175,90,0.55);
+    box-shadow: 0 0 30px rgba(212,175,90,0.25), 0 24px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(234,217,168,0.1);
+    backdrop-filter: blur(8px);
     text-align:center;
+    animation: fadein 1s ease-out 0.4s both;
   }
-  .brand { margin:0 0 18px; font-size:13px; letter-spacing:0.42em; text-indent:0.42em; color:var(--gold); font-weight:600; }
-  .mono { display:block; margin:0 auto 16px; }
+  @keyframes fadein { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+  .brand { margin:0 0 18px; font-size:13px; letter-spacing:0.42em; text-indent:0.42em; color:var(--gold); font-weight:600; text-shadow:0 0 8px rgba(212,175,90,0.6); }
+  .mono-wrap { position:relative; display:inline-block; margin:0 auto 16px; }
+  .mono { display:block; }
+  .halo {
+    position:absolute; inset:-18px; border-radius:50%;
+    background: radial-gradient(circle, rgba(212,175,90,0.35) 0%, transparent 70%);
+    animation: pulse 3.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:0.6; transform:scale(1); }
+    50% { opacity:1; transform:scale(1.08); }
+  }
   h1 { margin:0; font-family: Georgia, "Times New Roman", serif; font-weight:500; font-size:27px; color:var(--text); letter-spacing:0.01em; }
   .role { margin:8px 0 0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--soft); }
   .tagline { display:flex; align-items:center; justify-content:center; gap:12px; margin:20px 0 0; }
   .tagline::before, .tagline::after { content:""; height:1px; width:44px; background:linear-gradient(90deg, transparent, var(--gold)); }
   .tagline::after { background:linear-gradient(90deg, var(--gold), transparent); }
-  .tagline span { font-family: Georgia, "Times New Roman", serif; font-style:italic; color:var(--gold); font-size:17px; white-space:nowrap; }
+  .tagline span { font-family: Georgia, "Times New Roman", serif; font-style:italic; color:var(--gold); font-size:17px; white-space:nowrap; text-shadow:0 0 6px rgba(212,175,90,0.5); }
   .loc { margin:12px 0 0; color:var(--muted); font-size:14px; letter-spacing:0.18em; }
   .bio { margin:16px auto 0; max-width:300px; color:var(--muted); font-size:14.5px; line-height:1.55; }
-  .actions { display:flex; gap:10px; margin:22px 0 0; }
+  .actions { display:flex; gap:10px; margin:22px 0 0; flex-wrap:wrap; }
   .btn {
-    flex:1; display:inline-block; padding:12px 10px; border-radius:12px;
+    flex:1; min-width:100px; display:inline-block; padding:12px 10px; border-radius:12px;
     border:1px solid var(--gold); color:var(--soft); text-decoration:none;
-    font-size:14.5px; font-weight:600; letter-spacing:0.04em; background:rgba(212,175,90,0.06);
+    font-size:14.5px; font-weight:600; letter-spacing:0.04em; background:rgba(212,175,90,0.08);
+    box-shadow: 0 0 12px rgba(212,175,90,0.3);
+    transition: box-shadow 0.2s, transform 0.2s;
   }
-  .btn.primary { background:linear-gradient(180deg, #EAD9A8, #D4AF5A); color:#0A1026; border-color:#EAD9A8; }
-  .qrwrap { margin:24px auto 0; display:inline-block; padding:10px; background:#fff; border-radius:14px; border:1px solid rgba(212,175,90,0.6); line-height:0; }
+  .btn:hover { box-shadow: 0 0 20px rgba(212,175,90,0.6); transform:translateY(-1px); }
+  .btn.primary { background:linear-gradient(180deg, #EAD9A8, #D4AF5A); color:#0A1026; border-color:#EAD9A8; box-shadow:0 0 16px rgba(234,217,168,0.5); }
+  .qrwrap { margin:24px auto 0; display:inline-block; padding:10px; background:#fff; border-radius:14px; border:1px solid rgba(212,175,90,0.6); line-height:0; box-shadow:0 0 15px rgba(212,175,90,0.4); }
   .qr { display:block; width:168px; height:168px; }
   .cap { margin:10px 0 0; font-size:12.5px; color:var(--muted); letter-spacing:0.08em; }
   footer { margin:20px 0 0; padding-top:14px; border-top:1px solid rgba(212,175,90,0.25); font-size:12.5px; }
   footer a { color:var(--soft); text-decoration:none; word-break:break-all; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .stars, .scanline, .halo { display:none; }
+  }
 </style>
 </head>
 <body>
-<svg class="stars" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#D4AF5A"><circle cx="165" cy="77" r="1.4" opacity="0.35"/><circle cx="37" cy="48" r="1.1" opacity="0.35"/><circle cx="259" cy="109" r="0.7" opacity="0.35"/><circle cx="222" cy="214" r="0.7" opacity="0.5"/><circle cx="46" cy="217" r="0.7" opacity="0.35"/><circle cx="114" cy="31" r="1.4" opacity="0.35"/><circle cx="113" cy="23" r="0.9" opacity="0.65"/><circle cx="214" cy="73" r="0.7" opacity="0.65"/><circle cx="286" cy="92" r="0.7" opacity="0.5"/><circle cx="190" cy="49" r="0.7" opacity="0.35"/><circle cx="316" cy="105" r="1.4" opacity="0.8"/><circle cx="160" cy="238" r="1.4" opacity="0.65"/><circle cx="153" cy="127" r="0.9" opacity="0.5"/><circle cx="41" cy="153" r="1.4" opacity="0.65"/><circle cx="373" cy="229" r="1.1" opacity="0.35"/><circle cx="60" cy="214" r="0.9" opacity="0.65"/><circle cx="77" cy="250" r="1.4" opacity="0.35"/><circle cx="342" cy="39" r="1.1" opacity="0.65"/><circle cx="355" cy="179" r="1.4" opacity="0.8"/><circle cx="35" cy="47" r="1.1" opacity="0.8"/><circle cx="356" cy="33" r="0.7" opacity="0.65"/><circle cx="331" cy="228" r="1.1" opacity="0.8"/><circle cx="342" cy="177" r="0.7" opacity="0.8"/><circle cx="181" cy="86" r="0.7" opacity="0.8"/><circle cx="30" cy="111" r="1.1" opacity="0.5"/><circle cx="378" cy="126" r="1.4" opacity="0.8"/><circle cx="254" cy="41" r="0.9" opacity="0.8"/><circle cx="205" cy="142" r="0.9" opacity="0.8"/><circle cx="281" cy="142" r="1.4" opacity="0.65"/><circle cx="349" cy="194" r="0.9" opacity="0.5"/><circle cx="42" cy="90" r="0.9" opacity="0.5"/><circle cx="337" cy="119" r="0.7" opacity="0.8"/><circle cx="301" cy="93" r="1.1" opacity="0.65"/><circle cx="2" cy="74" r="1.4" opacity="0.65"/><circle cx="312" cy="163" r="0.9" opacity="0.35"/><circle cx="233" cy="200" r="1.4" opacity="0.8"/><circle cx="201" cy="53" r="1.4" opacity="0.8"/><circle cx="31" cy="97" r="0.7" opacity="0.5"/><circle cx="225" cy="83" r="0.7" opacity="0.65"/><circle cx="307" cy="26" r="0.7" opacity="0.35"/><circle cx="290" cy="77" r="0.7" opacity="0.65"/><circle cx="314" cy="13" r="0.7" opacity="0.5"/><circle cx="314" cy="192" r="0.9" opacity="0.65"/><circle cx="177" cy="186" r="1.4" opacity="0.35"/><circle cx="59" cy="249" r="1.4" opacity="0.8"/><circle cx="247" cy="159" r="0.7" opacity="0.5"/></g></svg>
+<div class="stars" aria-hidden="true"></div>
+<div class="scanline" aria-hidden="true"></div>
 <main class="card">
   <p class="brand">SERAPHIM</p>
-  <svg class="mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="GA monogram"><defs><radialGradient id="mc" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#13204A"/><stop offset="1" stop-color="#070B1C"/></radialGradient><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAD9A8"/><stop offset="0.5" stop-color="#D4AF5A"/><stop offset="1" stop-color="#B8913E"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="url(#mc)" stroke="url(#mg)" stroke-width="3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#D4AF5A" stroke-width="0.8" opacity="0.55"/><text x="60" y="74" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" letter-spacing="2" fill="url(#mg)">GA</text></svg>
+  <div class="mono-wrap">
+    <div class="halo" aria-hidden="true"></div>
+    <svg class="mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="GA monogram"><defs><radialGradient id="mc" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#13204A"/><stop offset="1" stop-color="#070B1C"/></radialGradient><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAD9A8"/><stop offset="0.5" stop-color="#D4AF5A"/><stop offset="1" stop-color="#B8913E"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="url(#mc)" stroke="url(#mg)" stroke-width="3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#D4AF5A" stroke-width="0.8" opacity="0.55"/><text x="60" y="74" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" letter-spacing="2" fill="url(#mg)">GA</text></svg>
+  </div>
   <h1>George Michael Adames</h1>
-  <p class="role">Founder &amp; Architect, SERAPHIM</p>
+  <p class="role">Founder & Architect, SERAPHIM</p>
   <p class="tagline"><span>As above, so below</span></p>
   <p class="loc">Маямі</p>
   <p class="bio">Building SERAPHIM, a governed, privacy-first multi-agent AI ecosystem.</p>
